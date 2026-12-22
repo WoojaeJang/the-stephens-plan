@@ -1,0 +1,40 @@
+# Build and IDE output
+.gradle/
+build/
+out/
+.idea/
+*.iml
+
+# Local event data. Keep only the empty directory marker.
+/run/*
+!/run/event/
+/run/event/*
+!/run/event/.gitkeep
+
+# Copies of rosters, event settings and exports outside run/
+*.json
+!/src/main/resources/rehearsal/event.json
+!/tools/luck/package.json
+!/tools/luck/package-lock.json
+/tools/luck/node_modules/
+*.jsonl
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.csv
+*.tsv
+*명단*
+*roster*.md
+*participant*.md
+
+# Local database, backups and credentials
+*.db
+*.db.*
+*.db-*
+*.sqlite*
+*.bak
+*.log
+*.zip
+.env
+.env.*

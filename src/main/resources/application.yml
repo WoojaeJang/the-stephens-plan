@@ -1,0 +1,24 @@
+app:
+  data-dir: ${STEPHENS_DATA_DIR:./run/rehearsal}
+  operator-key: ${STEPHENS_OPERATOR_KEY:}
+server:
+  address: 127.0.0.1
+  port: 8080
+  servlet:
+    session:
+      timeout: 3h
+      cookie:
+        http-only: true
+        same-site: lax
+spring:
+  datasource:
+    url: jdbc:h2:file:${app.data-dir}/stephens;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+  web:
+    resources:
+      cache:
+        period: 0

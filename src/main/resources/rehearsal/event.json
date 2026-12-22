@@ -1,0 +1,480 @@
+{
+  "practice": {
+    "key": "PRACTICE",
+    "type": "OX",
+    "text": "지금은 연습 문제입니다. 화면이 보이면 O를 눌러 주세요.",
+    "options": [
+      {
+        "id": "O",
+        "label": "O"
+      },
+      {
+        "id": "X",
+        "label": "X"
+      }
+    ],
+    "correctId": "O"
+  },
+  "quizItems": [
+    {
+      "key": "Q01",
+      "type": "OX",
+      "text": "삼각형의 세 내각의 합은 180도다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q02",
+      "type": "FOUR_CHOICE",
+      "text": "한 시간은 몇 분일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "30분"
+        },
+        {
+          "id": "B",
+          "label": "50분"
+        },
+        {
+          "id": "C",
+          "label": "60분"
+        },
+        {
+          "id": "D",
+          "label": "100분"
+        }
+      ],
+      "correctId": "C"
+    },
+    {
+      "key": "Q03",
+      "type": "OX",
+      "text": "12월 25일은 성탄절이다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q04",
+      "type": "FOUR_CHOICE",
+      "text": "네 팀에 촛불 두 개씩 나누면 모두 몇 개일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "4개"
+        },
+        {
+          "id": "B",
+          "label": "6개"
+        },
+        {
+          "id": "C",
+          "label": "8개"
+        },
+        {
+          "id": "D",
+          "label": "10개"
+        }
+      ],
+      "correctId": "C"
+    },
+    {
+      "key": "Q05",
+      "type": "OX",
+      "text": "1년의 마지막 달은 11월이다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "X"
+    },
+    {
+      "key": "Q06",
+      "type": "FOUR_CHOICE",
+      "text": "동서남북 중 해가 뜨는 쪽은?",
+      "options": [
+        {
+          "id": "A",
+          "label": "서쪽"
+        },
+        {
+          "id": "B",
+          "label": "남쪽"
+        },
+        {
+          "id": "C",
+          "label": "북쪽"
+        },
+        {
+          "id": "D",
+          "label": "동쪽"
+        }
+      ],
+      "correctId": "D"
+    },
+    {
+      "key": "Q07",
+      "type": "OX",
+      "text": "7을 두 번 더하면 14다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q08",
+      "type": "FOUR_CHOICE",
+      "text": "일주일 중 주말은 며칠일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "1일"
+        },
+        {
+          "id": "B",
+          "label": "2일"
+        },
+        {
+          "id": "C",
+          "label": "3일"
+        },
+        {
+          "id": "D",
+          "label": "4일"
+        }
+      ],
+      "correctId": "B"
+    },
+    {
+      "key": "Q09",
+      "type": "OX",
+      "text": "정사각형에는 대각선이 네 개 있다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "X"
+    },
+    {
+      "key": "Q10",
+      "type": "FOUR_CHOICE",
+      "text": "시계의 긴바늘이 한 바퀴 돌면?",
+      "options": [
+        {
+          "id": "A",
+          "label": "하루"
+        },
+        {
+          "id": "B",
+          "label": "한 시간"
+        },
+        {
+          "id": "C",
+          "label": "1분"
+        },
+        {
+          "id": "D",
+          "label": "30초"
+        }
+      ],
+      "correctId": "B"
+    },
+    {
+      "key": "Q11",
+      "type": "OX",
+      "text": "별 하나에 별 셋을 더하면 네 개다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q12",
+      "type": "FOUR_CHOICE",
+      "text": "한 팀에 5명씩 네 팀이면 총 몇 명일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "9명"
+        },
+        {
+          "id": "B",
+          "label": "15명"
+        },
+        {
+          "id": "C",
+          "label": "20명"
+        },
+        {
+          "id": "D",
+          "label": "25명"
+        }
+      ],
+      "correctId": "C"
+    },
+    {
+      "key": "Q13",
+      "type": "OX",
+      "text": "12월의 마지막 날은 31일이다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q14",
+      "type": "FOUR_CHOICE",
+      "text": "눈사람의 코를 꾸미는 데 흔히 쓰는 채소는?",
+      "options": [
+        {
+          "id": "A",
+          "label": "감자"
+        },
+        {
+          "id": "B",
+          "label": "당근"
+        },
+        {
+          "id": "C",
+          "label": "무"
+        },
+        {
+          "id": "D",
+          "label": "배추"
+        }
+      ],
+      "correctId": "B"
+    },
+    {
+      "key": "Q15",
+      "type": "OX",
+      "text": "10에서 4를 빼면 7이다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "X"
+    },
+    {
+      "key": "Q16",
+      "type": "FOUR_CHOICE",
+      "text": "5초를 세 번 버티면 모두 몇 초일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "5초"
+        },
+        {
+          "id": "B",
+          "label": "10초"
+        },
+        {
+          "id": "C",
+          "label": "15초"
+        },
+        {
+          "id": "D",
+          "label": "20초"
+        }
+      ],
+      "correctId": "C"
+    },
+    {
+      "key": "Q17",
+      "type": "OX",
+      "text": "10, 20, 30의 중앙값은 20이다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q18",
+      "type": "FOUR_CHOICE",
+      "text": "보통 한 해에는 몇 달이 있을까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "4달"
+        },
+        {
+          "id": "B",
+          "label": "10달"
+        },
+        {
+          "id": "C",
+          "label": "12달"
+        },
+        {
+          "id": "D",
+          "label": "24달"
+        }
+      ],
+      "correctId": "C"
+    },
+    {
+      "key": "Q19",
+      "type": "OX",
+      "text": "원의 둘레에는 꼭짓점이 없다.",
+      "options": [
+        {
+          "id": "O",
+          "label": "O"
+        },
+        {
+          "id": "X",
+          "label": "X"
+        }
+      ],
+      "correctId": "O"
+    },
+    {
+      "key": "Q20",
+      "type": "FOUR_CHOICE",
+      "text": "별 네 개가 있는 줄이 세 줄이면 모두 몇 개일까요?",
+      "options": [
+        {
+          "id": "A",
+          "label": "7개"
+        },
+        {
+          "id": "B",
+          "label": "10개"
+        },
+        {
+          "id": "C",
+          "label": "12개"
+        },
+        {
+          "id": "D",
+          "label": "16개"
+        }
+      ],
+      "correctId": "C"
+    }
+  ],
+  "aggregationVote": [
+    {
+      "id": "A",
+      "label": "나눔",
+      "method": "MEAN"
+    },
+    {
+      "id": "B",
+      "label": "중심",
+      "method": "MEDIAN"
+    }
+  ],
+  "platformUnits": [
+    10,
+    12,
+    14,
+    16,
+    18
+  ],
+  "orderRounds": [
+    {
+      "topic": "AGE",
+      "direction": "ASC",
+      "unitPoints": 10
+    },
+    {
+      "topic": "BIRTH_MONTH",
+      "direction": "ASC",
+      "unitPoints": 10
+    },
+    {
+      "topic": "QUIZ_SCORE",
+      "direction": "DESC",
+      "unitPoints": 10
+    },
+    {
+      "topic": "PHONE_LAST",
+      "direction": "ASC",
+      "unitPoints": 10
+    },
+    {
+      "topic": "FIRST_LOGIN",
+      "direction": "ASC",
+      "unitPoints": 10
+    }
+  ],
+  "rankPointsByGame": {
+    "1": [80, 64, 48, 32],
+    "2": [120, 102, 84, 66],
+    "3": [100, 76, 52, 28]
+  },
+  "quizFirstPoints": 100,
+  "quizStep": 1,
+  "chanceLimit": 2,
+  "authoritySeconds": 60,
+  "communicationSeconds": 30,
+  "orderFloor": 0,
+  "equalityText": "매 게임이 끝나면 모든 테이블에서 각자 소주잔에 소주 반 잔을 따라 다 함께 원샷합니다.",
+  "competitionText": "1·2위 천국도는 술이나 음료를 자유롭게 마십니다. 3·4위 연옥은 조마다 소주 페트병 한 병씩을 의리주로 나눠 마십니다.",
+  "aggregationReveal": "VOTE_3"
+}

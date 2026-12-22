@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.10'
+}
+
+group = 'io.github.woojaejang'
+version = '1.0.0'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'com.google.zxing:core:3.5.3'
+    runtimeOnly 'com.h2database:h2'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs += '-parameters' }
+// Runtime rosters and databases belong in run/, never in the application archive.
+processResources {
+    exclude '**/*명단*', '**/*.xls*', '**/*.csv', '**/*.tsv', '**/*.db', '**/*.db.*', '**/*.jsonl'
+    exclude { f -> f.name.toLowerCase(Locale.ROOT).endsWith('.json') && f.path != 'rehearsal/event.json' }
+}
+test { useJUnitPlatform() }
+bootJar { archiveFileName = 'stephens-plan.jar' }
+jar { enabled = false }
+
+// bootRun keeps one version of the application while test and bootJar recompile the main output.
+def show = providers.gradleProperty('show').orNull
+if (show != null && !(show in ['rehearsal', 'event-test', 'event'])) {
+    throw new GradleException('Choose -Pshow=rehearsal, -Pshow=event-test or -Pshow=event.')
+}
+def bootRunSnapshot = tasks.register('bootRunSnapshot', Jar) {
+    from sourceSets.main.output
+    destinationDirectory = layout.buildDirectory.dir(show ? "bootRun/$show" : 'bootRun')
+    archiveFileName = 'application.jar'
+}
+tasks.named('bootRun') {
+    classpath = files(bootRunSnapshot) + configurations.runtimeClasspath
+    if (show) {
+        args "--app.data-dir=./run/$show"
+        if (show != 'rehearsal') systemProperty 'stephens.desktop', show
+    }
+}

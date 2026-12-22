@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1525" />
+    <title>THE STEPHEN'S PLAN / ADMIN</title>
+    <link rel="stylesheet" href="/css/show.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/admin-scores.css" />
+  </head>
+  <body class="admin-page">
+    <section id="login" class="operator-login">
+      <form id="login-form" class="login-card">
+        <h1 class="event-title" lang="en">THE STEPHEN'S PLAN</h1>
+        <h2>사회자 입장</h2>
+        <label
+          >운영 키<input name="key" type="password" autocomplete="current-password" required autofocus
+        /></label>
+        <button class="primary">콘솔 열기</button>
+      </form>
+    </section>
+    <main id="console" class="operator" hidden>
+      <header class="operator-header">
+        <div class="console-title">
+          <h1 lang="en">THE STEPHEN'S PLAN <span>/</span> ADMIN</h1>
+          <span id="show-mode"></span>
+          <span id="sample-quiz" title="기본 예시 20문항이 적용되어 있습니다." hidden>예시 퀴즈</span>
+        </div>
+        <div class="header-actions">
+          <details id="tools-menu">
+            <summary aria-label="운영 메뉴">운영 메뉴</summary>
+            <nav aria-label="운영 메뉴">
+              <a href="/display" target="_blank" rel="noopener">빔 화면 열기 ↗</a>
+              <a href="/play" target="_blank" rel="noopener">참가자 화면 열기 ↗</a>
+              <button data-tab="mc">사회자 대본 · 전용 QR</button>
+              <button type="button" data-cmd="bonus-open" aria-describedby="bonus-hint" disabled>＋ 추가 경품 추첨</button>
+              <div class="test-games" role="group" aria-label="랜덤 게임 테스트">
+                <strong>랜덤 게임　·　테스트</strong>
+                <button type="button" data-cmd="bonus-collapse" data-test-game="COLLAPSE" aria-describedby="bonus-hint" disabled>붕괴의 순간</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="GATE" aria-describedby="bonus-hint" disabled>운명의 문</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="RACE" aria-describedby="bonus-hint" disabled>역전의 질주</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="BLACK_HOLE" aria-describedby="bonus-hint" disabled>블랙홀</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="TAIL" aria-describedby="bonus-hint" disabled>꼬리의 제왕</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="ESCAPE" aria-describedby="bonus-hint" disabled>대탈출</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="CROWN" aria-describedby="bonus-hint" disabled>황금 왕관 쟁탈전</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="RPS" aria-describedby="bonus-hint" disabled>스테파노를 이겨라</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="STRIKE" aria-describedby="bonus-hint" disabled>최후의 일격</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="STOPWATCH" aria-describedby="bonus-hint" disabled>시간의 지배자</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="GREED" aria-describedby="bonus-hint" disabled>탐욕의 대가</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="UNIQUE" aria-describedby="bonus-hint" disabled>고독한 선택</button>
+                <button type="button" data-cmd="bonus-test" data-test-game="TERRITORY" aria-describedby="bonus-hint" disabled>별의 영토</button>
+              </div>
+              <small id="bonus-hint" role="status"></small>
+              <button data-tab="winners">추첨 기록</button>
+              <button data-tab="navigation">전체 순서 · 이동 · 초기화</button>
+              <button data-tab="settings">입장 주소·QR 설정</button>
+              <button data-tab="history">라운드 기록</button><button data-tab="scores">점수·순위</button>
+              <button type="button" data-cmd="reset-all" disabled>행사 전체 초기화</button>
+            </nav>
+          </details>
+          <button data-cmd="person" data-id="0">+ 참가자 추가</button
+          ><button data-tab="roster">참가자 관리</button>
+          <button id="points-history-open">지급 내역</button>
+          <button id="points-open" class="primary">＋ 추가 점수</button>
+        </div>
+      </header>
+      <div id="connection" role="status"></div>
+      <ol id="progress-strip" aria-label="행사 전체 순서"></ol>
+      <section id="metrics" class="show-metrics" aria-label="전체 현황"></section>
+      <div class="stage-line">
+        <header id="scene-banner" class="scene-banner"></header>
+        <button id="fold-scores" aria-expanded="true" aria-controls="team-scores" hidden>라운드 접기 ▴</button>
+      </div>
+      <section id="team-scores" aria-label="조별 점수 및 추가 점수 지급"></section>
+      <div id="desk">
+        <section id="live-roster" aria-label="조별 참가자 현황"></section>
+        <section id="panel" aria-label="현재 단계 진행"></section>
+        <section id="stage-summary" aria-label="단계 요약"></section>
+      </div>
+      <nav id="transport" class="transport" aria-label="화면 진행"></nav>
+    </main>
+    <dialog id="operator-dialog" aria-labelledby="dialog-title">
+      <header class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button data-cmd="dismiss" aria-label="닫기">×</button>
+      </header>
+      <div id="dialog-body"></div>
+    </dialog>
+    <dialog id="points-dialog" aria-labelledby="points-title">
+      <header class="dialog-head">
+        <h2 id="points-title">추가 점수 지급</h2>
+        <button type="button" id="points-close" aria-label="닫기">×</button>
+      </header>
+      <form id="points-form">
+        <div class="points-line">
+          <b>지급할 조를 선택하세요</b><span class="muted">여러 조 선택 가능 · 확정한 게임의 순위 점수 기준</span>
+        </div>
+        <table id="points-summary">
+          <thead><tr><th>지급 대상</th><th>게임 1</th><th>게임 2</th><th>게임 3</th><th>누적 추가</th>
+            <th>현재 총점</th><th>지급 후 총점</th><th>순위 변화</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="points-fields">
+          <label>조별 지급 점수<input id="points-amount" inputmode="numeric" autocomplete="off" placeholder="직접 입력" required /></label>
+          <label>지급 사유 (선택)<input id="points-reason" placeholder="돌발 퀴즈 정답" autocomplete="off" /></label>
+        </div>
+        <div id="points-preview" aria-live="polite"></div>
+        <div class="points-line">
+          <label class="points-announce"><input type="checkbox" id="points-announce" /> 빔에 3초간 표시</label>
+          <span id="points-hint" class="muted"></span>
+          <button type="submit" id="points-submit" class="primary" disabled>점수 지급</button>
+        </div>
+        <div id="points-error" role="alert"></div>
+        <details id="points-logs">
+          <summary>지급 내역 · 수정 · 취소</summary>
+          <div id="points-history"></div>
+        </details>
+      </form>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

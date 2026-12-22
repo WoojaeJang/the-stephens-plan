@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배점 시뮬레이터 · THE STEPHEN'S PLAN</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--card:#1c2837;--line:#38485c;--muted:#b5c3d6;--gold:#f3cf8b;--mint:#8be5c0;--warn:#ffad9c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f3f6fa;font:15px/1.5 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:24px 22px 32px;margin:auto}
+header,.bar,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{margin-bottom:18px}
+.brand{font:bold 12px/1.5 system-ui;letter-spacing:.19em;color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font-size:28px;letter-spacing:-.04em}
+h2{font-size:18px;letter-spacing:-.02em}
+p,summary,th,small{color:var(--muted);font-size:13px}
+button,input,select{font:inherit;color:inherit;border:1px solid #4a6077;border-radius:7px;background:#111c29}
+button,select,summary{cursor:pointer}
+button{padding:7px 12px;font-size:13px;font-weight:700}
+button:hover,select:hover,input:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);color:#171e29;border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+section{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;text-align:center;white-space:nowrap}
+th,td{padding:7px 4px}
+th{font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:0;font-weight:700}
+tbody tr+tr{border-top:1px solid var(--line)}
+input{width:58px;text-align:center;padding:5px;font-weight:700;appearance:textfield;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+#points td:nth-child(2) input{color:var(--gold)}
+#points td:first-child{font-size:14px}
+#points tr.invalid input{border-color:var(--warn)}
+#guide{margin-top:6px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
+.metrics div{border-left:2px solid var(--line);padding-left:12px}
+.metrics b{display:block;font-size:25px}
+#insight{background:#131e2b;border-radius:9px;padding:12px 14px;color:#dbe6f4;font-size:14px;line-height:1.7}
+.good{color:var(--mint)}
+.warn{color:var(--warn)}
+.gold{color:var(--gold)}
+#play{margin-top:14px}
+#play>.bar{margin-bottom:8px}
+select{padding:6px 9px;min-width:72px;font-weight:600}
+.scroll{overflow:auto}
+#scenario{min-width:685px}
+#scenario td{padding-top:9px;padding-bottom:9px}
+#scenario td:first-child{padding-left:10px;border-left:3px solid var(--team)}
+#scenario td:last-child{color:var(--muted)}
+#scenario td:nth-child(6){font-weight:bold}
+.winner{background:#f3cf8b0e;color:var(--gold)}
+#headline{font-size:17px;font-weight:700;margin:10px 0 4px}
+details{margin:15px 2px;color:var(--muted);font-size:14px}
+summary{font-weight:700}
+li+li{margin-top:5px}
+[hidden]{display:none!important}
+@media(min-width:936px) and (max-height:810px){
+  main{padding-top:13px}header{margin-bottom:10px}section{padding:12px 16px}
+  #scenario td{padding-top:6px;padding-bottom:6px}
+  #headline{margin-top:6px}#play{margin-top:10px}details{margin-top:9px}
+}
+@media(max-width:935px){.grid{grid-template-columns:1fr}main{padding:16px}.metrics{margin:12px 0}}
+@media(max-width:780px){
+  #scenario{display:block;min-width:0}
+  #scenario thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #scenario tbody{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  #scenario tr{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:"team place total" "g1 g2 g3" "mid mid wins";align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+  #scenario td{padding:4px 1px}
+  #scenario td:first-child{grid-area:team}
+  #scenario td:nth-child(2){grid-area:g1}
+  #scenario td:nth-child(3){grid-area:g2}
+  #scenario td:nth-child(4){grid-area:mid}
+  #scenario td:nth-child(5){grid-area:g3}
+  #scenario td:nth-child(6){grid-area:total}
+  #scenario td:nth-child(7){grid-area:place}
+  #scenario td:nth-child(8){grid-area:wins}
+  #scenario td[data-title]::before{content:attr(data-title);display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+}
+@media(max-width:560px){section{padding:14px 10px}main{padding:14px 8px}input{width:41px}td,th{padding-left:2px;padding-right:2px}#points td:first-child{white-space:normal;line-height:1.2;font-size:13px}.switch{gap:4px}button{padding:7px 8px}.metrics div{padding-left:6px}.metrics b{font-size:20px}#headline{font-size:15px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="brand">✦ &nbsp; THE STEPHEN'S PLAN</div><h1>배점 시뮬레이터</h1></div>
+  <p>4개 조 · 3개 게임 · 추가 점수 제외 &nbsp;|&nbsp; 여기서 바꾼 점수는 행사에 저장되지 않습니다.</p>
+</header>
+<div class="grid">
+  <section>
+    <div class="bar"><h2>게임별 순위 점수</h2>
+      <div class="switch"><button id="old">이전 배점</button><button id="new">현재 배점</button></div>
+    </div>
+    <table id="points" aria-label="게임별 순위 점수 입력">
+      <thead><tr><th>게임</th><th>1위</th><th>2위</th><th>3위</th><th>4위</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="guide" role="status"></p>
+  </section>
+  <section>
+    <div class="bar"><h2>모든 순위 조합 검사</h2><small>24 × 24 × 24 = 13,824가지</small></div>
+    <div class="metrics">
+      <div><small>중간 동점</small><b id="mid"></b><small>576가지 중</small></div>
+      <div><small>최종 동점</small><b id="tied"></b><small>13,824가지 중</small></div>
+      <div><small>그중 1위 동점</small><b id="first"></b><small>최종 동점에 포함</small></div>
+    </div>
+    <p id="insight" aria-live="polite"></p>
+  </section>
+</div>
+<section id="play">
+  <div class="bar"><h2>순위를 바꿔 보세요</h2>
+    <div class="switch" id="examples">
+      <button>3위의 도전</button><button>4위의 도전</button><button>선두 방어</button>
+    </div>
+  </div>
+  <div class="scroll">
+    <table id="scenario" aria-label="조별 게임 순위와 종합 점수">
+      <thead><tr><th>조</th><th>게임 1</th><th>게임 2</th><th>중간 순위</th><th>게임 3</th><th>총점</th><th>최종 순위</th><th>단독 우승 경우</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p id="headline" aria-live="polite"></p>
+  <p>같은 게임에서 두 조의 순위가 맞바뀝니다. ‘단독 우승 경우’는 앞 두 게임의 순위를 고정했을 때 게임 3의 순위 조합 24가지 중 각 조가 단독으로 우승하는 횟수입니다.</p>
+</section>
+<details>
+  <summary>원점수가 같으면 어떻게 하나요? &nbsp;·&nbsp; 판정 기준과 계산 조건</summary>
+  <ul>
+    <li>최후의 발판은 확정한 마지막 라운드부터 거꾸로 성공 인원이 더 많은 조가 앞섭니다.</li>
+    <li>찰나의 판단은 투표로 정한 평균 또는 중앙값을 반올림 전에 비교하고, 같으면 조별 정답률을 봅니다. 정답률은 정답 수를 확정 인원과 문항 수의 곱으로 나누며 미응답도 분모에 포함합니다.</li>
+    <li>침묵의 정렬은 감점 합계가 적은 조가 앞섭니다. 그래도 같으면 마지막 라운드부터 거꾸로 정답 인원을 비교합니다.</li>
+    <li>생략·미확정 회차는 제외합니다. 끝까지 같으면 입장 화면에 공개한 사전 추첨 순서를 적용합니다.</li>
+    <li>기본 배점을 비교하기 위해 세 게임의 순위 점수만 더합니다. 실제 행사에서는 추가 점수를 합산하고, 종합 점수가 같으면 게임 3 순위가 높은 조가 앞섭니다. 여기서는 동점 판정 전에 두 조 이상 동점인 조합을 한 번씩 셉니다. 모든 조합을 같은 비중으로 계산하므로 실제 승률과는 다를 수 있습니다.</li>
+  </ul>
+</details>
+</main>
+<script>
+const $ = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const teams = [0, 1, 2, 3]
+const games = ['최후의 발판', '찰나의 판단', '침묵의 정렬']
+const presets = {
+  old: [[40, 30, 20, 10], [48, 36, 24, 12], [60, 45, 30, 15]],
+  new: [[80, 64, 48, 32], [120, 102, 84, 66], [100, 76, 52, 28]]
+}
+const examples = [
+  [teams, teams, [3, 2, 0, 1]],
+  [teams, [1, 3, 2, 0], [3, 0, 1, 2]],
+  [teams, teams, [1, 0, 2, 3]]
+]
+function permute(list) {
+  if (!list.length) return [[]]
+  return list.flatMap(n => permute(list.filter(x => x !== n)).map(rest => [n, ...rest]))
+}
+const orders = permute(teams)
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
+const count = n => n.toLocaleString('ko-KR')
+const leaders = totals => teams.filter(i => totals[i] === Math.max(...totals))
+const place = (totals, i) => 1 + totals.filter(x => x > totals[i]).length
+const label = (totals, i) => (totals.indexOf(totals[i]) === totals.lastIndexOf(totals[i]) ? '' : '공동 ') + place(totals, i) + '위'
+let points, ranks
+const midScores = (a, b) => teams.map(i => points[0][a[i]] + points[1][b[i]])
+const totals = (mid, c) => teams.map(i => mid[i] + points[2][c[i]])
+
+function checkScores() {
+  let midTies = 0, ties = 0, sharedWins = 0, changes = 0, min = 4, max = 0
+  for (const a of orders) for (const b of orders) {
+    const mid = midScores(a, b)
+    if (new Set(mid).size < 4) midTies++
+    const before = leaders(mid)
+    const possible = new Set()
+    for (const c of orders) {
+      const final = totals(mid, c)
+      if (new Set(final).size < 4) ties++
+      const top = leaders(final)
+      if (top.length > 1) sharedWins++
+      else {
+        possible.add(top[0])
+        if (before.length === 1 && before[0] !== top[0]) changes++
+      }
+    }
+    min = Math.min(min, possible.size)
+    max = Math.max(max, possible.size)
+  }
+  for (const [id, value] of [['mid', midTies], ['tied', ties], ['first', sharedWins]]) {
+    $('#' + id).textContent = count(value) + '건'
+    $('#' + id).className = value ? 'warn' : 'good'
+  }
+  const range = min === max ? min : min + '~' + max
+  $('#insight').textContent = '앞 두 게임 결과에 따라 ' + range + '개 조가 마지막 게임에서 단독 우승을 노릴 수 있어요. ' +
+    (midTies || ties ? '동점이 생기는 순위에는 별도 판정이 필요해요.' :
+      '전체 조합 중 ' + (changes / 13824 * 100).toFixed(1) + '%에서 선두가 바뀌어요.')
+}
+
+function showScenario() {
+  const mid = midScores(ranks[0], ranks[1])
+  const final = totals(mid, ranks[2])
+  const wins = [0, 0, 0, 0]
+  for (const c of orders) {
+    const top = leaders(totals(mid, c))
+    if (top.length === 1) wins[top[0]]++
+  }
+  const top = leaders(final)
+  all('#scenario tbody tr').forEach((row, i) => {
+    row.className = top.includes(i) ? 'winner' : ''
+    row.querySelectorAll('select').forEach((el, g) => { el.value = ranks[g][i] })
+    row.cells[3].textContent = label(mid, i) + ' · ' + mid[i] + '점'
+    row.cells[5].textContent = final[i] + '점'
+    row.cells[6].textContent = label(final, i)
+    row.cells[7].textContent = wins[i] + ' / 24'
+  })
+  all('#examples button').forEach((btn, i) => btn.setAttribute('aria-pressed', same(ranks, examples[i])))
+  const w = top[0]
+  const margin = final[w] - Math.max(...final.filter((_, i) => i !== w))
+  $('#headline').textContent = top.length > 1 ?
+    top.map(i => i + 1 + '조').join(' · ') + '가 ' + final[w] + '점으로 공동 1위입니다.' :
+    (w + 1) + '조가 중간 ' + label(mid, w) + '에서 ' + margin + '점 차로 ' + (place(mid, w) > 1 ? '역전 우승합니다.' : '우승합니다.')
+  $('#headline').className = top.length > 1 ? 'warn' : 'gold'
+}
+
+function updatePoints() {
+  let valid = true
+  points = all('#points tbody tr').map(row => {
+    const values = [...row.querySelectorAll('input')].map(input => input.valueAsNumber)
+    const ok = values.every((v, i) => Number.isInteger(v) && v >= 0 && v <= 999 && (!i || v < values[i - 1]))
+    row.classList.toggle('invalid', !ok)
+    if (!ok) valid = false
+    return values
+  })
+  for (const key of Object.keys(presets)) $('#' + key).setAttribute('aria-pressed', same(points, presets[key]))
+  $('#guide').className = valid ? '' : 'warn'
+  $('#guide').textContent = valid ? '숫자를 직접 수정하거나 이전 배점과 현재 배점을 번갈아 눌러 보세요.' :
+    '1위부터 4위까지 점수가 낮아지도록 0~999 사이의 정수를 입력하세요.'
+  $('#play').hidden = !valid
+  if (!valid) {
+    for (const id of ['mid', 'tied', 'first']) $('#' + id).textContent = '—'
+    $('#insight').textContent = '강조된 행을 수정하면 다시 계산합니다.'
+    return
+  }
+  checkScores()
+  showScenario()
+}
+
+function applyPreset(key) {
+  all('#points input').forEach((input, i) => input.value = presets[key][Math.floor(i / 4)][i % 4])
+  updatePoints()
+}
+function loadExample(index) {
+  ranks = examples[index].map(row => row.slice())
+  showScenario()
+}
+$('#points tbody').innerHTML = games.map(name =>
+  '<tr><td>' + name + '</td>' + teams.map(r =>
+    '<td><input type="number" inputmode="numeric" min="0" max="999" aria-label="' + name + ' ' + (r+1) + '위 점수"></td>'
+  ).join('') + '</tr>'
+).join('')
+const colors = ['#a1befe','#76d9c0','#f4bb7e','#d3a2f4']
+$('#scenario tbody').innerHTML = teams.map(i => {
+  const select = g => '<td><select aria-label="' + (i+1) + '조 ' + games[g] + ' 순위">' +
+    teams.map(r => '<option value="' + r + '">' + (r+1) + '위</option>').join('') + '</select></td>'
+  return '<tr style="--team:' + colors[i] + '"><td>' + (i+1) + '조</td>' + select(0) + select(1) +
+    '<td></td>' + select(2) + '<td></td><td></td><td></td></tr>'
+}).join('')
+all('#scenario tbody tr').forEach((row, i) => {
+  for (const index of [1, 2, 3, 4, 7])
+    row.cells[index].dataset.title = $('#scenario thead tr').cells[index].textContent
+  row.querySelectorAll('select').forEach((el, g) => el.onchange = () => {
+    const current = ranks[g]
+    const j = current.indexOf(Number(el.value))
+    current[j] = current[i]
+    current[i] = Number(el.value)
+    showScenario()
+  })
+})
+for (const key of Object.keys(presets)) $('#' + key).onclick = () => applyPreset(key)
+all('#examples button').forEach((btn, i) => btn.onclick = () => loadExample(i))
+$('#points').oninput = updatePoints
+ranks = examples[0].map(row => row.slice())
+applyPreset('new')
+</script>
+</body>
+</html>

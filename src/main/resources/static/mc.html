@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101721" />
+    <title>사회자 대본 · THE STEPHEN'S PLAN</title>
+    <link rel="stylesheet" href="/css/mc.css" />
+    <script type="module" src="/js/mc.js"></script>
+  </head>
+  <body>
+    <header>
+      <div><small>THE STEPHEN'S PLAN</small><h1>사회자 대본</h1></div>
+      <div class="resize">
+        <button id="smaller" aria-label="글자 작게">가−</button><button id="larger" aria-label="글자 크게">가＋</button>
+      </div>
+    </header>
+    <p id="status" role="status">현재 순서 확인 중…</p>
+    <main hidden>
+      <section class="pointer">
+        <label for="scenes" id="position"></label>
+        <select id="scenes" aria-label="대본 순서"></select>
+      </section>
+      <div id="phase"></div>
+      <article>
+        <h2>진행 멘트</h2>
+        <p id="speech"></p>
+        <div id="details" hidden></div>
+      </article>
+      <aside><h2>진행 메모</h2><p id="note"></p></aside>
+      <p id="upcoming"></p>
+    </main>
+    <nav hidden aria-label="대본 이동">
+      <button id="prev">‹ 이전</button>
+      <button id="live">현재 순서로</button>
+      <button id="next">다음 ›</button>
+    </nav>
+  </body>
+</html>

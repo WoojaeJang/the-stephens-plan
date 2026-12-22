@@ -1,0 +1,16 @@
+{
+  "name": "stephens-luck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "roulette": "https://codeload.github.com/lazygyu/roulette/tar.gz/29d0d277a2163c3ade52057634be8f310c37b2bb",
+    "box2d-wasm": "7.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

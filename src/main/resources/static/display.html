@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1525" />
+    <title>THE STEPHEN'S PLAN / DISPLAY</title>
+    <link rel="stylesheet" href="/css/show.css" />
+    <link rel="stylesheet" href="/css/display-scenes.css" />
+    <link rel="stylesheet" href="/css/collapse.css" />
+    <link rel="stylesheet" href="/css/prize-games.css" />
+    <link rel="stylesheet" href="/css/prize-series.css" />
+  </head>
+  <body class="display-page">
+    <div id="stage" class="stage">
+      <header class="stage-bar">
+        <div class="wordmark">
+          <span class="emblem" aria-hidden="true"><i></i></span> THE STEPHEN'S PLAN
+        </div>
+        <div id="division" hidden></div>
+        <div class="stage-caption">
+          <span class="signal"></span><span id="stage-label">청년 성탄 행사</span>
+        </div>
+      </header>
+      <aside id="score-band" aria-label="조별 점수" hidden></aside>
+      <main id="screen">
+        <section class="opening">
+          <h1 class="event-title" lang="en">THE STEPHEN'S PLAN</h1>
+          <p>무대 연결 중</p>
+        </section>
+      </main>
+      <aside id="qr-box" aria-label="참가자 입장">
+        <div id="qr-status" role="status">입장 QR<br />연결 대기</div>
+        <button id="qr-toggle" type="button" title="입장 QR 확대" aria-expanded="false" hidden>
+          <img id="qr" alt="참가자 입장 QR" /><span>참가자 입장</span>
+        </button>
+      </aside>
+      <div id="points-toast" role="status" hidden></div>
+      <footer class="stage-footer">
+        <span>상계2동 청년연합회</span>
+        <div class="actions">
+          <button id="sound" aria-pressed="false">효과음 켜기</button
+          ><button id="fullscreen">전체 화면 ⛶</button>
+        </div>
+      </footer>
+    </div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/display.js"></script>
+  </body>
+</html>
